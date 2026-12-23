@@ -1,0 +1,12 @@
+{% comment %} Standards contributions from _data/standards.yml, grouped by year like the publication list. {% endcomment %}
+<div class="publications">
+  {% assign std_groups = site.data.standards | group_by: 'year' %}
+  {% for std_group in std_groups %}
+    <h2 class="bibliography">{{ std_group.name }}</h2>
+    <ol class="bibliography">
+      {% for std_item in std_group.items %}
+        <li>{% include standards_entry.liquid item=std_item %}</li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+</div>

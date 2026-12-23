@@ -1,0 +1,84 @@
+# Standards contributions listed on /research/#standards, newest first.
+# Rendered by _includes/standards.liquid (one entry: _includes/standards_entry.liquid).
+#
+#   id           anchor on the page (/research/#<id>)
+#   tag          badge shown when there is no `preview` thumbnail
+#   group, date, doc   the line under the title
+#   authors      shown only where the entry is reused on the about page
+#   description  shown on /research/; `selected_description` replaces it on the about page
+#   links        buttons: `url` for an outside link, `anchor` for another entry on /research/
+
+- id: ai-traffic
+  year: 2027
+  tag: WIN
+  title: Considerations on AI Traffic for WIN
+  group: IEEE 802.11 WIN Study Group
+  date: January 2027
+  description: >-
+    An analytical example shows how uplink scheduling can change time to first token for
+    multimodal AI requests even when aggregate Wi-Fi throughput stays the same.
+
+- id: csi-feedback
+  year: 2027
+  tag: WIN
+  title: Considerations for Efficient CSI Feedback in WIN
+  group: IEEE 802.11 WIN Study Group
+  date: January 2027
+  description: >-
+    We compare AI-assisted reconstruction, Wiener filtering, and linear interpolation to assess
+    when sparse channel state information (CSI) feedback can reduce sounding airtime while
+    preserving MU-MIMO throughput.
+
+- id: aio-discovery
+  year: 2027
+  tag: AIO
+  title: Design Considerations for AIO Capability Discovery
+  group: IEEE 802.11 AI Offload
+  date: January 2027
+  description: >-
+    Before joining a Wi-Fi network, a device can check whether an AI service accepts images and
+    text together. We examine which details an access point should advertise and which it can
+    provide on request.
+  links:
+    - label: Earlier work
+      anchor: ai-offload
+
+- id: ai-offload
+  year: 2026
+  tag: AIO
+  preview: overview_aio.jpg
+  title: Design Considerations for AI Offload
+  authors: "<em>Juhyung Lee</em>, et al."
+  group: IEEE 802.11 AI Offload Study Group
+  date: September 2026
+  doc: 11-26/1670r0
+  description: >-
+    We examine how devices can discover available compute resources, establish offload sessions,
+    and release resources when a session ends early.
+  selected_description: >-
+    Design considerations for AI task offloading over Wi-Fi, covering compute-aware service
+    discovery, session establishment, solicited offloading, and early session termination.
+  links:
+    - label: Slide
+      url: https://mentor.ieee.org/802.11/dcn/26/11-26-1670-00-0aio-design-considerations-for-ai-offload.pptx
+    - label: Follow-up
+      anchor: aio-discovery
+
+- id: roaming-contribution
+  year: 2026
+  tag: AIML
+  preview: overview_cho.jpg
+  title: On-Device AI for Context-Aware WLAN Roaming Control at the STA
+  group: IEEE 802.11 AIML Standing Committee
+  date: November 2025 and March 2026
+  doc: 11-25/2046
+  description: >-
+    An on-device model uses local context to help a Wi-Fi client decide when to roam and which
+    access point to choose.
+  links:
+    - label: Slide
+      url: https://mentor.ieee.org/802.11/dcn/25/11-25-2046-04-aiml-on-device-ai-for-context-aware-wlan-roaming-control-at-the-sta.pptx
+    - label: Related paper
+      anchor: lee2025device
+    - label: Patent application
+      anchor: WO2026229155A1

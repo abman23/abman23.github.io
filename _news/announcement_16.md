@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Invited to serve on the Program Committee for the <i>AI4NextG</i> Workshop at NeurIPS'25.
+Invited to serve on the Program Committee for the AI4NextG Workshop at NeurIPS 2025.

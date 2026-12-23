@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper, <a href="https://openreview.net/forum?id=xkqk10lK5k" target="_blank">PEARL: Peer-Enhanced Adaptive Radio via On-Device LLM</a>, has been presented at the <i><b>NeurIPS'25</b></i>.
+Presented <a href="https://ai4nextg.github.io/2025/" target="_blank">PEARL</a> in an <b>oral session</b> at the AI4NextG Workshop at NeurIPS 2025.

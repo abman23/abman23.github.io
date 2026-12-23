@@ -1,0 +1,18 @@
+{% comment %}
+  Buttons for an entry from _data/standards.yml or _data/patents.yml.
+  include.links: list of {label, url} or {label, anchor}; an anchor points at another entry on /research/.
+  include.external_only: leave out the anchor links (used on the about page).
+{% endcomment %}
+{% if include.links %}
+  <div class="links">
+    {% for link in include.links %}
+      {% if link.anchor %}
+        {% unless include.external_only %}
+          <a href="{{ '/research/' | relative_url }}#{{ link.anchor }}" class="btn btn-sm z-depth-0" role="button">{{ link.label }}</a>
+        {% endunless %}
+      {% else %}
+        <a href="{{ link.url }}" class="btn btn-sm z-depth-0" role="button">{{ link.label }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}

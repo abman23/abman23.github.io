@@ -193,7 +193,9 @@ ul.task-list input[type="checkbox"] {
 // Profile
 
 .profile {
-  width: 100%;
+  // phones: a moderate, centred photo above the bio instead of a full-width one
+  width: 45%;
+  max-width: 200px;
 
   .more-info {
     margin-bottom: 5px;
@@ -215,9 +217,18 @@ ul.task-list input[type="checkbox"] {
   margin-right: 1rem;
 }
 
+@media (max-width: 575.98px) {
+  .profile.float-right,
+  .profile.float-left {
+    float: none !important;
+    margin: 0 auto 1rem;
+  }
+}
+
 @media (min-width: 576px) {
   .profile {
-    width: 26.4%;
+    width: 24%;
+    max-width: none;
 
     .address {
       p {
@@ -657,10 +668,54 @@ footer.sticky-bottom {
   }
 }
 
+// Research page (_pages/research.md)
+
+.research-toc {
+  margin-bottom: 0;
+
+  span {
+    color: var(--global-text-color-light);
+    margin: 0 0.6rem;
+  }
+}
+
+.research-section {
+  margin-top: 3.5rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.research-toc + .research-section {
+  margin-top: 2.5rem;
+}
+
+.research-intro {
+  margin-bottom: 0;
+}
+
 // Publications
 
 .publications {
   margin-top: 2rem;
+
+  .research-intro + &,
+  .research-section + & {
+    margin-top: 0;
+  }
+
+  // the publication list on /research/ leaves out the lines written for the about page
+  &.compact {
+    .note,
+    .description {
+      display: none;
+    }
+  }
+
+  // keep the first title of a year group clear of the year printed on the right
+  @media (min-width: 576px) {
+    h2.bibliography + ol.bibliography > li:first-child .title {
+      padding-right: 5.5rem;
+    }
+  }
 
   h1 {
     color: var(--global-theme-color);
@@ -707,6 +762,7 @@ footer.sticky-bottom {
 
         abbr {
           display: inline-block;
+          color: white;
           background-color: var(--global-theme-color);
           padding-left: 1rem;
           padding-right: 1rem;
@@ -755,6 +811,29 @@ footer.sticky-bottom {
             border-bottom: 1px dashed var(--global-text-color);
           }
         }
+      }
+
+      .description {
+        color: var(--global-text-color-light);
+        font-size: 0.9rem;
+        margin-top: 0.35rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .patent-docs {
+        color: var(--global-text-color-light);
+        font-size: 0.9rem;
+        margin-top: 0.25rem;
+        margin-bottom: 0.5rem;
+      }
+
+      // entries are link targets (/research/#<id>): stop below the fixed navbar and mark the one jumped to
+      [id] {
+        scroll-margin-top: 5.5rem;
+      }
+
+      [id]:target > .title {
+        color: var(--global-theme-color);
       }
 
       .links {

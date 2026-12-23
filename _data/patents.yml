@@ -1,0 +1,137 @@
+# Patents and published applications listed on /research/#patents, newest first.
+# Rendered by _includes/patents.liquid. Filings that share a title are one entry.
+#
+#   id          anchor on the page (/research/#<id>)
+#   tag         jurisdictions, shown as the badge on the left
+#   inventors   in filing order; long lists are folded after the first few names
+#   documents   publication number (linked to Google Patents), date, optional `note`
+#   links       buttons: `url` for an outside link, `anchor` for another entry on /research/
+
+- id: WO2026249119A1
+  year: 2026
+  tag: WO
+  title: Methods and Apparatuses for Managing Prioritized Channel Access Following Lost Contention
+  inventors: [Mikhail Liubogoshchev, Behnam Dezfouli, Juhyung Lee, Prabodh Varshney, Kerstin Johnsson]
+  assignee: Nokia Technologies Oy
+  status: Published applications
+  documents:
+    - number: WO2026249119A1
+      note: PCT/EP2026/062716
+      date: December 3, 2026
+    - number: WO2026249118A1
+      note: PCT/EP2026/062707
+      date: December 3, 2026
+
+- id: US20260379765A1
+  year: 2026
+  tag: US · WO
+  title: Mobile Access Point Based Data Path
+  inventors: [Enrico Rantala, Mika Kasslin, Juhyung Lee]
+  assignee: Nokia Technologies Oy
+  status: Published applications
+  documents:
+    - number: US20260379765A1
+      date: November 26, 2026
+    - number: WO2026243981A1
+      date: November 26, 2026
+
+- id: GB2706361A
+  year: 2026
+  tag: GB
+  title: NDP Transmissions in Joint NDP Sounding
+  inventors: [Mario Costa, Orhan Okan Mutgan, Prabodh Varshney, Juhyung Lee, Mikhail Liubogoshchev, Kerstin Johnsson, Mika Kasslin]
+  assignee: Nokia Technologies Oy
+  status: Published application
+  documents:
+    - number: GB2706361A
+      date: November 25, 2026
+
+- id: WO2026229155A1
+  year: 2026
+  tag: WO · GB
+  title: On-Device Large Language Model-Driven Context-Aware Roaming
+  inventors: [Juhyung Lee, Prabodh Varshney, Mikhail Liubogoshchev, Salvatore Talarico, Behnam Dezfouli, Mario Costa, Orhan Okan Mutgan]
+  assignee: Nokia Technologies Oy
+  status: Published applications
+  documents:
+    - number: WO2026229155A1
+      date: November 5, 2026
+    - number: GB2706348A
+      date: November 25, 2026
+  links:
+    - label: Related paper
+      anchor: lee2025device
+    - label: IEEE 802.11
+      anchor: roaming-contribution
+
+- id: US20260312645A1
+  year: 2026
+  tag: US · WO
+  title: Methods, Systems, and Apparatuses for Channel State Information Acknowledgment in Coordinated Beamforming
+  inventors: [Orhan Okan Mutgan, Mikhail Liubogoshchev, Mario Costa, Juhyung Lee, Kerstin Johnsson]
+  assignee: Nokia Technologies Oy
+  status: Published applications
+  documents:
+    - number: US20260312645A1
+      date: October 8, 2026
+    - number: WO2026209220A1
+      date: October 8, 2026
+
+- id: US20260261307A1
+  year: 2026
+  tag: US · WO
+  title: Delivery of Channel State Information
+  inventors: [Orhan Okan Mutgan, Prabodh Varshney, Juhyung Lee, Salvatore Talarico, Mikhail Liubogoshchev]
+  assignee: Nokia Technologies Oy
+  status: Published applications
+  documents:
+    - number: US20260261307A1
+      date: September 3, 2026
+    - number: WO2026180699A1
+      date: September 3, 2026
+
+- id: US20260197703A1
+  year: 2026
+  tag: US
+  title: Preemption Coordination Frame to Coordinate Transmission of One or More Streams
+  inventors: [Mikhail Liubogoshchev, Salvatore Talarico, Prabodh Varshney, Mario Costa, Juhyung Lee, Klaus Franz Doppler, Orhan Okan Mutgan, Kerstin Johnsson, Mika Kasslin]
+  assignee: Nokia Technologies Oy
+  status: Published application
+  documents:
+    - number: US20260197703A1
+      date: July 9, 2026
+
+- id: EP4742807A1
+  year: 2026
+  tag: US · EP
+  title: Methods, Systems, and Apparatuses for Concurrent Reception for Non-Primary Channel Access
+  inventors: [Salvatore Talarico, Klaus Franz Doppler, Behnam Dezfouli, Kerstin Johnsson, Juhyung Lee, Prabodh Varshney, Orhan Okan Mutgan, Mario Costa, Mika Kasslin, Mikhail Liubogoshchev, Oleg Chistyakov, Enrico Rantala, Eda Genc]
+  assignee: Nokia Technologies Oy
+  status: Published applications
+  documents:
+    - number: US20260136229A1
+      date: May 14, 2026
+    - number: EP4742807A1
+      date: May 13, 2026
+
+- id: US20260135596A1
+  year: 2026
+  tag: US
+  title: Method and Apparatus for Securely Communicating Channel State Information Between an Access Point and an Unassociated Station
+  inventors: [Orhan Okan Mutgan, Mario Costa, Salvatore Talarico, Juhyung Lee, Prabodh Varshney, Mika Kasslin, Mikhail Liubogoshchev, Oleg Chistyakov, Enrico Rantala, Eda Genc, Kerstin Johnsson, Behnam Dezfouli, Klaus Franz Doppler]
+  assignee: Nokia Technologies Oy
+  status: Published application
+  documents:
+    - number: US20260135596A1
+      date: May 14, 2026
+
+- id: US11832314B2
+  year: 2023
+  tag: US
+  title: Deep Reinforcement Learning-Based Random Access Method for Low Earth Orbit Satellite Network and Terminal for the Operation
+  inventors: [Young Chai Ko, Juhyung Lee]
+  assignee: Korea University Research and Business Foundation
+  status: Granted patent
+  documents:
+    - number: US11832314B2
+      date: November 28, 2023

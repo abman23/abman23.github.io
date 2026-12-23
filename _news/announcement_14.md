@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our paper, <a href="https://arxiv.org/abs/2505.04174" target="_blank">On-Device LLM for Context-Aware Wi-Fi Roaming</a>, has been presented at the <i><b>ICML'25</b></i>.
+Presented <a href="https://arxiv.org/abs/2505.04174" target="_blank">On-Device LLM for Context-Aware Wi-Fi Roaming</a> and <a href="https://arxiv.org/abs/2502.19647" target="_blank">AutoBS</a> at the ML4Wireless Workshop at ICML 2025.

@@ -1,0 +1,108 @@
+{% comment %}
+  Patents and published applications from _data/patents.yml, grouped by year like the publication list.
+  Inventor lists show at least three names and always reach the site owner's; three or more
+  remaining names are folded behind a "N more inventors" toggle (same behaviour as "more authors").
+{% endcomment %}
+{% assign self_name = site.first_name | append: ' ' | append: site.last_name %}
+<div class="publications">
+  {% assign patent_groups = site.data.patents | group_by: 'year' %}
+  {% for patent_group in patent_groups %}
+    <h2 class="bibliography">{{ patent_group.name }}</h2>
+    <ol class="bibliography">
+      {% for patent in patent_group.items %}
+        {% assign total = patent.inventors | size %}
+        {% assign shown_count = 3 %}
+        {% for name in patent.inventors %}
+          {% if name == self_name and forloop.index > shown_count %}
+            {% assign shown_count = forloop.index %}
+          {% endif %}
+        {% endfor %}
+        {% assign more = total | minus: shown_count %}
+        {% if more < 3 %}
+          {% assign shown_count = total %}
+          {% assign more = 0 %}
+        {% endif %}
+
+        {% assign shown = '' %}
+        {% for name in patent.inventors limit: shown_count %}
+          {% if name == self_name %}
+            {% assign piece = name | prepend: '<em>' | append: '</em>' %}
+          {% else %}
+            {% assign piece = name %}
+          {% endif %}
+          {% if forloop.first %}
+            {% assign shown = piece %}
+          {% elsif forloop.last and more == 0 %}
+            {% if total == 2 %}
+              {% assign shown = shown | append: ' and ' | append: piece %}
+            {% else %}
+              {% assign shown = shown | append: ', and ' | append: piece %}
+            {% endif %}
+          {% else %}
+            {% assign shown = shown | append: ', ' | append: piece %}
+          {% endif %}
+        {% endfor %}
+
+        {% assign hidden = '' %}
+        {% for name in patent.inventors offset: shown_count %}
+          {% if forloop.first %}
+            {% assign hidden = name %}
+          {% elsif forloop.last %}
+            {% assign hidden = hidden | append: ', and ' | append: name %}
+          {% else %}
+            {% assign hidden = hidden | append: ', ' | append: name %}
+          {% endif %}
+        {% endfor %}
+        {% assign more_label = more | prepend: 'and ' | append: ' more inventors' %}
+
+        <li>
+          <div class="row">
+            <div class="col-sm-2 abbr">
+              {% if patent.tag %}
+                <abbr class="badge">{{ patent.tag }}</abbr>
+              {% endif %}
+            </div>
+
+            <div id="{{ patent.id }}" class="col-sm-10">
+              <div class="title">{{ patent.title }}</div>
+              <div class="author">
+                {{ shown }}
+                {%- if more > 0 -%}
+                  ,
+                  <span
+                    class="more-authors"
+                    title="click to show all inventors"
+                    onclick="
+                      var element = $(this);
+                      element.attr('title', '');
+                      var more_text = element.text() == '{{ more_label }}' ? '{{ hidden }}' : '{{ more_label }}';
+                      var cursorPosition = 0;
+                      var textAdder = setInterval(function(){
+                        element.text(more_text.substring(0, cursorPosition + 1));
+                        if (++cursorPosition == more_text.length){
+                          clearInterval(textAdder);
+                        }
+                      }, '{{ site.more_authors_animation_delay }}');
+                    "
+                  >
+                    {{- more_label -}}
+                  </span>
+                {%- endif -%}
+              </div>
+              <div class="periodical"><em>{{ patent.assignee }}</em> · {{ patent.status }}</div>
+              <div class="patent-docs">
+                {% for doc in patent.documents %}
+                  <div>
+                    <a href="https://patents.google.com/patent/{{ doc.number }}/en">{{ doc.number }}</a>
+                    {%- if doc.note %} · {{ doc.note }}{% endif %} · {{ doc.date }}
+                  </div>
+                {% endfor %}
+              </div>
+              {% include research_links.liquid links=patent.links %}
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endfor %}
+</div>

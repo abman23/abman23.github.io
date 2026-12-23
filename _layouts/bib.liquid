@@ -19,44 +19,20 @@
           %}
         {% endif %}
       {% elsif entry.abbr %}
-        {% if site.data.venues[entry.abbr] %}
-          {% assign venue_style = null %}
-          {% if site.data.venues[entry.abbr].color != blank %}
-            {% assign venue_style = site.data.venues[entry.abbr].color | prepend: 'style="background-color:' | append: '"' %}
-          {% endif %}
-          <abbr
-            class="badge"
-            {% if venue_style %}
-              {{ venue_style }}
-            {% endif %}
-            ><a href="{{site.data.venues[entry.abbr].url}}">{{ entry.abbr }}</a></abbr
-          >
-        {% else %}
-          <abbr class="badge">{{ entry.abbr }}</abbr>
-        {% endif %}
-        {% if entry.note %}
-          {% if site.data.venues[entry.note] %}
-            {% assign venue_style = null %}
-            {% if site.data.venues[entry.note].color != blank %}
-              {% assign venue_style = site.data.venues[entry.note].color | prepend: 'style="background-color:' | append: '"' %}
-            {% endif %}
-            <abbr
-              class="badge"
-              {% if venue_style %}
-                {{ venue_style }}
-              {% endif %}
-              ><a href="{{site.data.venues[entry.note].url}}">{{ entry.note }}</a></abbr
-            >
-          {% else %}
-            <abbr class="badge">{{ entry.note }}</abbr>
-          {% endif %}
-        {% endif %}
+        {% assign venue = site.data.venues[entry.abbr] %}
+        <abbr class="badge" {% if venue.color %}style="background-color: {{ venue.color }}"{% endif %}>
+          {%- if venue.url -%}
+            <a href="{{ venue.url }}">{{ entry.abbr }}</a>
+          {%- else -%}
+            {{ entry.abbr }}
+          {%- endif -%}
+        </abbr>
       {% endif %}
     </div>
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{entry.key}}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  <div id="{{entry.key}}" class="col-sm-10">
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->
@@ -88,8 +64,8 @@
         {%- endif -%}
 
         {%- if forloop.length > 1 -%}
-          {% if forloop.first == false %},&nbsp;{% endif %}
-          {%- if forloop.last and author_array_limit == author_array_size %}and&nbsp;{% endif -%}
+          {% if forloop.first == false %}{% if forloop.length == 2 %}&nbsp;{% else %},&nbsp;{% endif %}{% endif %}
+          {%- if forloop.last and author_array_limit == author_array_size and author.last != 'et al.' %}and&nbsp;{% endif -%}
         {% endif %}
         {%- if author_is_self -%}
           <em>
@@ -103,9 +79,9 @@
               {{ author.last -}}
             </a>
           {%- else -%}
-            {{ author.first }}
-            {{ author.last }}
-          {% endif %}
+            {{- author.first }}
+            {{ author.last -}}
+          {%- endif -%}
         {%- endif -%}
       {% endfor %}
       {%- assign more_authors = author_array_size | minus: author_array_limit -%}
@@ -150,7 +126,7 @@
     {% if entry.type == 'article' %}
       {% capture entrytype %}<em>{{entry.journal}}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
-      {% capture entrytype %}<em>In {{entry.booktitle}}</em> {% endcapture %}
+      {% capture entrytype %}<em>{{entry.booktitle}}</em>{% endcapture %}
     {% elsif thesis contains entry.type %}
       {% capture entrytype %}<em>{{entry.school}}</em> {% endcapture %}
     {% else %}
@@ -166,10 +142,18 @@
     {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
     <div class="periodical">
       {{ periodical | strip }}
+      {%- if entry.award %} · <b>{{ entry.award }}</b>{% endif %}
     </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
-    </div>
+    {% if entry.note %}
+      <div class="periodical note">
+        {{ entry.note | strip }}
+      </div>
+    {% endif %}
+    {% if entry.description %}
+      <div class="description">
+        {{ entry.description | strip }}
+      </div>
+    {% endif %}
 
     <!-- Links/Buttons -->
     <div class="links">
@@ -192,6 +176,9 @@
           <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">PDF</a>
         {% endif %}
       {% endif %}
+      {% if entry.xplore %}
+        <a href="{{ entry.xplore }}" class="btn btn-sm z-depth-0" role="button">IEEE Xplore</a>
+      {% endif %}
       {% if entry.supp %}
         {% if entry.supp contains '://' %}
           <a href="{{ entry.supp }}" class="btn btn-sm z-depth-0" role="button">Supp</a>
@@ -203,7 +190,7 @@
         <a href="{{ entry.code }}" class="btn btn-sm z-depth-0" role="button">Code</a>
       {% endif %}
       {% if entry.video %}
-        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button">Video</a>
+        <a href="{{ entry.video }}" class="btn btn-sm z-depth-0" role="button">Demo</a>
       {% endif %}
       {% if entry.blog %}
         <a href="{{ entry.blog }}" class="btn btn-sm z-depth-0" role="button">Blog</a>
@@ -217,13 +204,20 @@
       {% endif %}
       {% if entry.slides %}
         {% if entry.slides contains '://' %}
-          <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+          <a href="{{ entry.slides }}" class="btn btn-sm z-depth-0" role="button">Slide</a>
         {% else %}
-          <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Slides</a>
+          <a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}" class="btn btn-sm z-depth-0" role="button">Slide</a>
         {% endif %}
       {% endif %}
       {% if entry.website %}
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+      {% endif %}
+      {% if entry.patent %}
+        {% if entry.patent contains '://' %}
+          <a href="{{ entry.patent }}" class="btn btn-sm z-depth-0" role="button">Patent application</a>
+        {% else %}
+          <a href="{{ entry.patent | relative_url }}" class="btn btn-sm z-depth-0" role="button">Patent application</a>
+        {% endif %}
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}

@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='https://www.google.com/maps/place/Nokia/@37.3968278,-122.0325768,17z/data=!4m6!3m5!1s0x808e2e0c98722599:0x3503debcdd4e5e78!8m2!3d37.396979!4d-122.0301268!16s%2Fg%2F11clh0cxvj?hl=en&entry=ttu&g_ep=EgoyMDI0MDkxNi4wIKXMDSoASAFQAw%3D%3D'>Sunnyvale, California, USA</a>
+subtitle: <b>Principal Researcher @ Nokia</b><br><a href='https://www.google.com/maps/place/Nokia/@37.3968278,-122.0325768,17z/data=!4m6!3m5!1s0x808e2e0c98722599:0x3503debcdd4e5e78!8m2!3d37.396979!4d-122.0301268!16s%2Fg%2F11clh0cxvj?hl=en&entry=ttu&g_ep=EgoyMDI0MDkxNi4wIKXMDSoASAFQAw%3D%3D'>Sunnyvale, California, USA</a>
 # subtitle: <a href='#'>Postdoctoral Researcher</a>. Address. Contacts. Moto. Etc.
 
 profile:
@@ -20,16 +20,15 @@ latest_posts: false # includes a list of the newest posts
 selected_papers: true # includes a list of papers marked as "selected={true}"
 ---
 
-I am a Principal Researcher in AI/ML at Nokia (Sunnyvale, CA), specializing in architecting and deploying advanced ML models. Currently, I design On-Device AI solutions for Wireless Communication Systems.
+I work at the intersection of AI and wireless communications, with a particular interest in communication–computation co-design for emerging AI applications. At Nokia, I develop on-device AI systems and contribute to IEEE 802.11 standardization for next-generation Wi-Fi.
 
-Prior to Nokia, I served as a Postdoctoral Scholar at the University of Southern California (USC) under [Prof. Andreas F. Molisch](https://scholar.google.com/citations?user=W0wwrucAAAAJ&hl=ko), and as a Research Professor at Korea University, where I earned my PhD advised by [Prof. Young-Chai Ko](https://scholar.google.com/citations?user=wKqPXIEAAAAJ&hl=ko). 
-
-My academic and industry research has been recognized with multiple Best Paper awards at premier IEEE conferences, a Grand Prize for research excellence, and a 1st-Rank finish in competitive ML challenges.
+Previously, I was a Postdoctoral Scholar at USC under Prof. [Andreas F. Molisch](https://scholar.google.com/citations?user=W0wwrucAAAAJ) and a Research Professor at Korea University, where I received my Ph.D. under the supervision of Prof. [Young-Chai Ko](https://scholar.google.com/citations?user=wKqPXIEAAAAJ).
 
 My research interests include:
-- On-Device AI
-- Multimodal Generative AI & Agent Modeling
 
+- On-Device AI
+- AI for Wireless Systems
+- Wireless Systems for AI
 
 <!--
 Revised at Feb 26th, 2026
