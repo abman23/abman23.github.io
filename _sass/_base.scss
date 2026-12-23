@@ -704,7 +704,7 @@ footer.sticky-bottom {
 
   // the publication list on /research/ leaves out the lines written for the about page
   &.compact {
-    .note,
+    .venue-note,
     .description {
       display: none;
     }

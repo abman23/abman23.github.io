@@ -58,11 +58,6 @@
       date: November 5, 2026
     - number: GB2706348A
       date: November 25, 2026
-  links:
-    - label: Related paper
-      anchor: lee2025device
-    - label: IEEE 802.11
-      anchor: roaming-contribution
 
 - id: US20260312645A1
   year: 2026

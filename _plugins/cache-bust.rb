@@ -6,18 +6,32 @@ module Jekyll
             require 'digest/md5'
             require 'pathname'
 
-            attr_accessor :file_name, :directory
+            attr_accessor :file_name, :directory, :build_token
 
-            def initialize(file_name:, directory: nil)
+            def initialize(file_name:, directory: nil, build_token: '')
                 self.file_name = file_name
                 self.directory = directory
+                self.build_token = build_token
             end
 
             def digest!
-                [file_name, '?', Digest::MD5.hexdigest(file_contents)].join
+                [file_name, '?', Digest::MD5.hexdigest(file_contents + version_token)].join
             end
 
             private
+
+            # The deploy runs PurgeCSS over every stylesheet in assets/css after the build and keeps
+            # only the selectors the generated HTML uses. The deployed file can therefore change while
+            # its source stays the same (e.g. a layout switching from .col-sm-8 to .col-sm-10), so a
+            # hash of the source alone leaves returning visitors on a stale copy. Stylesheets get the
+            # build time mixed in, which gives them a fresh URL on every deploy.
+            def version_token
+                purged_stylesheet? ? build_token : ''
+            end
+
+            def purged_stylesheet?
+                file_name.include?('assets/css/') && file_name.end_with?('.css')
+            end
 
             def directory_files_content
                 target_path = File.join(directory, '**', '*')
@@ -39,11 +53,17 @@ module Jekyll
         end
 
         def bust_file_cache(file_name)
-            CacheDigester.new(file_name: file_name, directory: nil).digest!
+            CacheDigester.new(file_name: file_name, directory: nil, build_token: build_token).digest!
         end
 
         def bust_css_cache(file_name)
-            CacheDigester.new(file_name: file_name, directory: 'assets/_sass').digest!
+            CacheDigester.new(file_name: file_name, directory: '_sass', build_token: build_token).digest!
+        end
+
+        private
+
+        def build_token
+            @context.registers[:site].time.to_i.to_s
         end
     end
 end

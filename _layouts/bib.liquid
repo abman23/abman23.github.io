@@ -145,7 +145,7 @@
       {%- if entry.award %} · <b>{{ entry.award }}</b>{% endif %}
     </div>
     {% if entry.note %}
-      <div class="periodical note">
+      <div class="periodical venue-note">
         {{ entry.note | strip }}
       </div>
     {% endif %}
@@ -211,13 +211,6 @@
       {% endif %}
       {% if entry.website %}
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
-      {% endif %}
-      {% if entry.patent %}
-        {% if entry.patent contains '://' %}
-          <a href="{{ entry.patent }}" class="btn btn-sm z-depth-0" role="button">Patent application</a>
-        {% else %}
-          <a href="{{ entry.patent | relative_url }}" class="btn btn-sm z-depth-0" role="button">Patent application</a>
-        {% endif %}
       {% endif %}
     </div>
     {% if site.enable_publication_badges %}
