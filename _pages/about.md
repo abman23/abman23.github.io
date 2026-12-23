@@ -27,7 +27,7 @@ Previously, I was a Postdoctoral Scholar at USC under Prof. [Andreas F. Molisch]
 My research interests include:
 
 - On-Device AI
-- AI for Wireless Systems & Wireless Systems for AI
+- AI for Wireless & Wireless for AI
 
 <!--
 Revised at Feb 26th, 2026
